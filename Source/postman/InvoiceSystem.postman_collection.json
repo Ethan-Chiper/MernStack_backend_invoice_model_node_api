@@ -1,0 +1,543 @@
+{
+  "info": {
+    "name": "Invoice Management System API",
+    "description": "Complete API collection for Invoice Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"mobile\": {\n        \"country_code\": \"+91\",\n        \"national_number\": \"9876543210\"\n    },\n    \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Send OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/send-otp",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "send-otp"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"mobile\": {\n        \"country_code\": \"+91\",\n        \"national_number\": \"9876543210\"\n    }\n}"
+            }
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/verify-otp",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "verify-otp"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"mobile\": {\n        \"country_code\": \"+91\",\n        \"national_number\": \"9876543210\"\n    },\n    \"otp\": \"123456\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/customers/create",
+              "host": ["{{base_url}}"],
+              "path": ["customers", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Arun Kumar\",\n    \"mobile\": {\n        \"country_code\": \"+91\",\n        \"national_number\": \"9876543210\"\n    },\n    \"email\": \"arun@example.com\",\n    \"address\": {\n        \"line_1\": \"123 Main Street\",\n        \"line_2\": \"Apt 4B\",\n        \"city\": \"Mumbai\",\n        \"state\": \"Maharashtra\",\n        \"zipcode\": \"400001\",\n        \"country\": \"India\"\n    },\n    \"gst_number\": \"27AAPFU0939F1ZV\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/customers/list?page=1&limit=10&search=arun",
+              "host": ["{{base_url}}"],
+              "path": ["customers", "list"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "search",
+                  "value": "arun"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customer Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/customers/detail/cust_abc123",
+              "host": ["{{base_url}}"],
+              "path": ["customers", "detail", "cust_abc123"]
+            }
+          }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/customers/update",
+              "host": ["{{base_url}}"],
+              "path": ["customers", "update"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_id\": \"cust_abc123\",\n    \"name\": \"Arun Kumar Updated\",\n    \"address\": {\n        \"line_1\": \"456 New Street\",\n        \"city\": \"Delhi\"\n    }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/create",
+              "host": ["{{base_url}}"],
+              "path": ["products", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Organic Fertilizer\",\n    \"description\": \"High-quality organic fertilizer for plants\",\n    \"price\": 499,\n    \"hsn_code\": \"310100\",\n    \"tax_rate\": 18,\n    \"unit\": \"kg\",\n    \"stock_quantity\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/list?page=1&limit=10&search=fertilizer",
+              "host": ["{{base_url}}"],
+              "path": ["products", "list"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "search",
+                  "value": "fertilizer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/detail/prod_abc123",
+              "host": ["{{base_url}}"],
+              "path": ["products", "detail", "prod_abc123"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/update",
+              "host": ["{{base_url}}"],
+              "path": ["products", "update"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"product_id\": \"prod_abc123\",\n    \"name\": \"Organic Fertilizer Premium\",\n    \"price\": 599,\n    \"stock_quantity\": 150\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Product Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/update-status",
+              "host": ["{{base_url}}"],
+              "path": ["products", "update-status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"product_id\": \"prod_abc123\",\n    \"status\": \"inactive\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/delete/prod_abc123",
+              "host": ["{{base_url}}"],
+              "path": ["products", "delete", "prod_abc123"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "item": [
+        {
+          "name": "Create Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/invoices/create",
+              "host": ["{{base_url}}"],
+              "path": ["invoices", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_id\": \"cust_abc123\",\n    \"items\": [\n        {\n            \"product_id\": \"prod_abc123\",\n            \"quantity\": 2,\n            \"price\": 499\n        },\n        {\n            \"product_id\": \"prod_def456\",\n            \"quantity\": 1,\n            \"price\": 299\n        }\n    ],\n    \"tax_rate\": 18,\n    \"notes\": \"Thank you for your business!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Invoices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/invoices/list?page=1&limit=10&status=completed",
+              "host": ["{{base_url}}"],
+              "path": ["invoices", "list"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "status",
+                  "value": "completed"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Invoice Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/invoices/detail/inv_abc123",
+              "host": ["{{base_url}}"],
+              "path": ["invoices", "detail", "inv_abc123"]
+            }
+          }
+        },
+        {
+          "name": "Update Invoice Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/invoices/update-status",
+              "host": ["{{base_url}}"],
+              "path": ["invoices", "update-status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"invoice_id\": \"inv_abc123\",\n    \"status\": \"cancelled\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Send Invoice Reminder",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-consumer-username",
+                "value": "user_{{user_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/invoices/send-reminder/inv_abc123",
+              "host": ["{{base_url}}"],
+              "path": ["invoices", "send-reminder", "inv_abc123"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
