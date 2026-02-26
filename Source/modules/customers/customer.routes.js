@@ -262,4 +262,51 @@ Router.put('/update', CustomerValidation.updateCustomer(), async (request, respo
     }
 });
 
+/**
+ * @route DELETE /api/customers/delete/:customerId
+ * @desc Delete customer
+ * @access Private
+ * 
+ * Postman Request:
+ * DELETE http://localhost:5000/api/customers/delete/cust_abc123
+ * Headers:
+ *   Authorization: Bearer <token>
+ *   x-consumer-username: user_user_abc123
+ * 
+ * URL Parameters:
+ * - customerId: cust_abc123
+ * 
+ * Postman Response:
+ * {
+ *     "error": false,
+ *     "message": "Customer deleted successfully",
+ *     "data": { "deleted": true },
+ *     "timestamp": "2024-01-15T10:30:00.000Z"
+ * }
+ * 
+ * Error Response:
+ * {
+ *     "error": true,
+ *     "message": "Customer not found",
+ *     "timestamp": "2024-01-15T10:30:00.000Z"
+ * }
+ */
+Router.delete('/delete/:customerId', CustomerValidation.customerDetail(), async (request, response) => {
+    try {
+        const hasErrors = validationResult(request);
+        if (hasErrors.isEmpty()) {
+            const {error, message, data} = await CustomerController.delete(request?.params?.customerId);
+            if (error === false) {
+                return sendSuccessData(response, message, data);
+            }
+            return sendFailureMessage(response, message, 400);
+        } else {
+            return sendFailureMessage(response, hasErrors?.errors[0]?.msg, 422);
+        }
+    } catch (error) {
+        console.error('Error in delete customer route:', error);
+        return sendFailureMessage(response, error.message, 500);
+    }
+});
+
 module.exports = Router;

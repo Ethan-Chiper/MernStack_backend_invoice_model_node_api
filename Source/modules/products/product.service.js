@@ -71,22 +71,26 @@ const ProductService = {
      */
     listProducts: async (queryData) => {
         try {
-            const page = parseInt(queryData.page) || 1;
-            const limit = parseInt(queryData.limit) || 10;
+            const page = parseInt(queryData?.page) || 1;
+            const limit = parseInt(queryData?.limit) || 10;
             const skip = (page - 1) * limit;
 
-            const filter = {status: 'active'};
-            
-            if (queryData.search) {
+            const filter = {};
+
+            if (queryData?.productId) {
+				filter['product_id'] =queryData?.productId;
+			}
+
+            if (queryData?.search) {
                 filter.$or = [
-                    {name: {$regex: queryData.search, $options: 'i'}},
-                    {description: {$regex: queryData.search, $options: 'i'}},
-                    {hsn_code: {$regex: queryData.search, $options: 'i'}}
+                    {name: {$regex: queryData?.search, $options: 'i'}},
+                    {description: {$regex: queryData?.search, $options: 'i'}},
+                    {hsn_code: {$regex: queryData?.search, $options: 'i'}}
                 ];
             }
 
-            if (queryData.status && queryData.status !== 'all') {
-                filter.status = queryData.status;
+            if (queryData?.status && queryData?.status !== 'all') {
+                filter.status = queryData?.status;
             }
 
             const [products, total] = await Promise.all([
@@ -114,7 +118,7 @@ const ProductService = {
         } catch (error) {
             return {
                 error: true,
-                message: error.message,
+                message: error?.message,
                 data: undefined
             };
         }

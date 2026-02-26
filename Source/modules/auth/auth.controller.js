@@ -5,6 +5,7 @@ const AuthController = {
     register: async (requestData) => {
         try {
             if (isEmpty(requestData)) {
+                console.log('requestData', requestData);
                 return {
                     error: true,
                     message: 'Request data is not found',
@@ -13,6 +14,7 @@ const AuthController = {
             }
             return await AuthService.register(requestData);
         } catch (error) {
+            console.log(1,error.message)
             return {
                 error: true,
                 message: error.message,

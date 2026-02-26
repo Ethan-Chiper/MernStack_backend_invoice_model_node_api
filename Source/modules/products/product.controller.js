@@ -21,7 +21,7 @@ const ProductController = {
         }
     },
 
-    list: async (queryData) => {
+    list: async (queryData, productId ) => {
         try {
             return await ProductService.listProducts(queryData);
         } catch (error) {

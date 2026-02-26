@@ -30,7 +30,18 @@ const CustomerValidation = {
             check('email', 'Valid email is required').optional().isEmail(),
             check('gst_number', 'Invalid GST number').optional().matches(/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/)
         ];
-    }
+    },
+    /**
+ * Validate customer ID for delete operation
+ */
+deleteCustomer: () => {
+    return [
+        param('customerId')
+            .notEmpty().withMessage('Customer ID is required')
+            .isString().withMessage('Customer ID must be a string')
+            .matches(/^cust_/).withMessage('Invalid customer ID format')
+    ];
+}
 };
 
 module.exports = CustomerValidation;

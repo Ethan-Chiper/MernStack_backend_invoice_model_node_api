@@ -15,7 +15,7 @@ Router.use(Authentication());
  * @access Private
  * 
  * Postman Request:
- * POST http://localhost:5000/api/products/create
+ * POST http://localhost:5026/api/products/create
  * Headers:
  *   Content-Type: application/json
  *   Authorization: Bearer <token>
@@ -55,6 +55,7 @@ Router.post('/create', ProductValidation.createProduct(), async (request, respon
         if (hasErrors.isEmpty()) {
             const {error, message, data} = await ProductController.create(request?.body, request?.body?.loggedUser);
             if (!isEmpty(data) && error === false) {
+                console.log("product");
                 return sendSuccessData(response, message, data);
             }
             return sendFailureMessage(response, message, 400);

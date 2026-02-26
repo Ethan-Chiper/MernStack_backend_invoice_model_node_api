@@ -271,6 +271,23 @@ const CustomerService = {
                 data: undefined
             };
         }
+    },
+    deleteCustomer:async (customerId) => {
+        try {
+            const result = await CustomerRepository.deleteCustomer(
+                customerId,
+                { status: 'deleted' },
+                { new: true }
+            );
+            
+            // // For permanent delete:
+            // const result = await CustomerModel.findByIdAndDelete(customerId);
+            
+            return result;
+        } catch (error) {
+            console.error('Error in CustomerRepository.delete:', error);
+            throw error;
+        }
     }
 };
 

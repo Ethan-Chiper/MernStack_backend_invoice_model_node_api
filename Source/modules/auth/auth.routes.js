@@ -51,8 +51,10 @@ Router.post('/register', AuthValidation.register(), async (request, response) =>
     try {
         const hasErrors = validationResult(request);
         if (hasErrors.isEmpty()) {
+            console.log('request?.body', request?.body)
             const {error, message, data} = await AuthController.register(request?.body);
             if (!isEmpty(data) && error === false) {
+                console.log("register",data)
                 return sendSuccessData(response, message, data);
             }
             return sendFailureMessage(response, message, 400);

@@ -6,6 +6,11 @@ const Authentication = () => {
     return async (request, response, next) => {
         try {
 
+            // FIX: Initialize request.body if it doesn't exist
+            if (!request.body) {
+                request.body = {};
+            }
+
             const authHeader = request.headers['authorization'];
             if (isEmpty(authHeader)) {
                 return sendFailureMessage(response, 'Authorization header is missing', 401);
@@ -16,8 +21,11 @@ const Authentication = () => {
                 return sendFailureMessage(response, 'Invalid authorization header', 401);
             }
 
-            const consumerUsername = request.headers['x-consumer-username'];
-            
+            const consumerUsername = request?.headers['x-consumer-username'];
+            // FIX: Check if consumerUsername exists
+            if (isEmpty(consumerUsername)) {
+                return sendFailureMessage(response, 'x-consumer-username header is missing', 401);
+            }
             const [userRole, userId] = getIdAndRole(consumerUsername);
             
             if (isEmpty(userRole) || isEmpty(userId)) {
@@ -42,28 +50,42 @@ const Authentication = () => {
 
             if (isEmpty(user)) {
                 // Additional debug: Check all users in DB
-                const allUsers = await AuthRepository.findAllUsers({}, { user_id: 1, email: 1 });
-                console.log('All users in DB:', allUsers);
+                try {
+                    const allUsers = await AuthRepository.findAllUsers({}, { user_id: 1, email: 1, username: 1 });
+                    console.log('All users in DB:', allUsers);
+                } catch (dbError) {
+                    console.log('Could not fetch all users:', dbError.message);
+                }
                 
                 return sendFailureMessage(response, 'Not a valid user!', 401);
             }
 
-            // Attach user to request body for controllers
-            if (isEmpty(request?.body?.loggedUser)) {
-                request.body.loggedUser = {};
-            }
-
+            // FIX: Now safely set loggedUser since request.body is initialized
             request.body.loggedUser = {
-                id: user.user_id,
-                name: user.name?.full || user.name,
-                role: user.role,
-                email: user.email
+                id: user.user_id || user._id,
+                name: user.name?.full || user.name || user.email || 'User',
+                role: user.role || userRole,
+                email: user.email,
+                userId: userId,
+                consumerUsername: consumerUsername
             };
 
+            console.log('Authentication successful for user:', request.body.loggedUser.email || request.body.loggedUser.id);
+            
             next();
         } catch (error) {
-            console.error('Authentication error:', error);
-            return sendFailureMessage(response, error.message, 500);
+            console.error('Authentication error details:', {
+                message: error.message,
+                stack: error.stack,
+                name: error.name
+            });
+            
+            // FIX: Send proper error response
+            return sendFailureMessage(
+                response, 
+                process.env.NODE_ENV === 'development' ? error.message : 'Authentication failed', 
+                500
+            );
         }
     };
 };

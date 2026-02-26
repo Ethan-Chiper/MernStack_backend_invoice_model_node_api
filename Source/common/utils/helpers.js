@@ -21,14 +21,14 @@ const Helpers = {
         // Format: "user_6xv9oeyj7u" or "role_userid"
         const parts = consumerUsername.split('_');
         
-        if (parts.length < 2) return [null, null];
+        if (parts.length >= 2) {
+            const role = parts[0]; // admin, user, etc.
+            const id = parts.slice(1).join('_'); // Handle cases with multiple underscores
+            return [role, id];
+        }
         
-        const role = parts[0]; // 'user'
-        const userId = consumerUsername; // Keep FULL username as userId
-        // OR if you store without prefix:
-        // const userId = parts[1]; // '6xv9oeyj7u'
-        
-        return [role, userId];
+        // If no underscore, treat as just role or just id
+        return [null, consumerUsername];
     } catch (error) {
         console.error('Error parsing consumer username:', error);
         return [null, null];

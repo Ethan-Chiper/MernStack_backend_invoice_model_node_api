@@ -17,7 +17,7 @@ const App = express();
 // Middleware
 App.use(helmet());
 App.use(cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+    origin: process.env.FRONTEND_URL || 'http://localhost:3027',
     credentials: true
 }));
 App.use(express.json());
